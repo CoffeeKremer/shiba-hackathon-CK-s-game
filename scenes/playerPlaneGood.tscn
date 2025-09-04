@@ -1,0 +1,104 @@
+[gd_scene load_steps=14 format=3 uid="uid://bmcsxtpqyhg3o"]
+
+[ext_resource type="Script" uid="uid://ejq4ycx76rbi" path="res://scripts/PlayerMove.gd" id="1_3hqj7"]
+[ext_resource type="Texture2D" uid="uid://c1jy3txc10f12" path="res://assets/textures/sheets/playerPlane.png" id="1_ifpg8"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6h3dy"]
+atlas = ExtResource("1_ifpg8")
+region = Rect2(0, 144, 256, 144)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vdnik"]
+atlas = ExtResource("1_ifpg8")
+region = Rect2(256, 144, 256, 144)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tyh0k"]
+atlas = ExtResource("1_ifpg8")
+region = Rect2(512, 144, 256, 144)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_516fw"]
+atlas = ExtResource("1_ifpg8")
+region = Rect2(768, 144, 256, 144)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3hqj7"]
+atlas = ExtResource("1_ifpg8")
+region = Rect2(0, 0, 256, 144)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mtniv"]
+atlas = ExtResource("1_ifpg8")
+region = Rect2(256, 0, 256, 144)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_scpy2"]
+atlas = ExtResource("1_ifpg8")
+region = Rect2(0, 288, 256, 144)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_er4vx"]
+atlas = ExtResource("1_ifpg8")
+region = Rect2(256, 288, 256, 144)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yrvns"]
+atlas = ExtResource("1_ifpg8")
+region = Rect2(512, 288, 256, 144)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_888pq"]
+atlas = ExtResource("1_ifpg8")
+region = Rect2(768, 288, 256, 144)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_v5swv"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6h3dy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vdnik")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tyh0k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_516fw")
+}],
+"loop": true,
+"name": &"planeDamaged",
+"speed": 20.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3hqj7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mtniv")
+}],
+"loop": true,
+"name": &"planeGood",
+"speed": 20.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_scpy2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_er4vx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yrvns")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_888pq")
+}],
+"loop": true,
+"name": &"planeSevere",
+"speed": 20.0
+}]
+
+[node name="CharacterBody2D" type="CharacterBody2D"]
+script = ExtResource("1_3hqj7")
+
+[node name="HealthSprite" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_v5swv")
+animation = &"planeSevere"
+autoplay = "planeGood"
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
+position = Vector2(22, -63)
+polygon = PackedVector2Array(2, -2, 2, 24, 39, 26, 92, 39, 92, 57, -13, 69, -31, 69, -136, 56, -136, 40, -82, 26, -46, 24, -46, -2)

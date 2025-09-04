@@ -1,0 +1,20 @@
+[gd_scene load_steps=3 format=3 uid="uid://b6yrivbb5gfjk"]
+
+[ext_resource type="PackedScene" uid="uid://bmcsxtpqyhg3o" path="res://scenes/playerPlaneGood.tscn" id="1_5pvtu"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_5pvtu"]
+distance = -189.0
+
+[node name="Game" type="Node2D"]
+
+[node name="VisibleOnScreenEnabler2D" type="VisibleOnScreenEnabler2D" parent="."]
+
+[node name="playerPlane" parent="." instance=ExtResource("1_5pvtu")]
+
+[node name="WorldFloor" type="StaticBody2D" parent="."]
+
+[node name="BottomBound" type="CollisionShape2D" parent="WorldFloor"]
+position = Vector2(0, 88)
+shape = SubResource("WorldBoundaryShape2D_5pvtu")
+
+[node name="Camera2D" type="Camera2D" parent="."]
