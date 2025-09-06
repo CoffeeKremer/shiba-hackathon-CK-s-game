@@ -1,20 +1,42 @@
-[gd_scene load_steps=3 format=3 uid="uid://b6yrivbb5gfjk"]
+[gd_scene load_steps=5 format=3 uid="uid://b6yrivbb5gfjk"]
 
 [ext_resource type="PackedScene" uid="uid://bmcsxtpqyhg3o" path="res://scenes/playerPlaneGood.tscn" id="1_5pvtu"]
+[ext_resource type="Script" uid="uid://dvhy0em3qe05j" path="res://scenes/gameLoop.gd" id="1_xpb4l"]
+[ext_resource type="PackedScene" uid="uid://dypus5papu1vc" path="res://scenes/enemy_plane_small.tscn" id="2_67om7"]
 
-[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_5pvtu"]
-distance = -189.0
+[sub_resource type="Curve2D" id="Curve2D_lkuiu"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -576, -320, 0, 0, 0, 0, 576, -320, 0, 0, 0, 0, 576, 328, 0, 0, 0, 0, -576, 328, 0, 0, 0, 0, -576, -320)
+}
+point_count = 5
 
 [node name="Game" type="Node2D"]
+script = ExtResource("1_xpb4l")
+enemyScene = ExtResource("2_67om7")
 
 [node name="VisibleOnScreenEnabler2D" type="VisibleOnScreenEnabler2D" parent="."]
 
 [node name="playerPlane" parent="." instance=ExtResource("1_5pvtu")]
 
-[node name="WorldFloor" type="StaticBody2D" parent="."]
+[node name="bulletTimer" type="Timer" parent="playerPlane"]
+wait_time = 0.2
+one_shot = true
+autostart = true
 
-[node name="BottomBound" type="CollisionShape2D" parent="WorldFloor"]
-position = Vector2(0, 88)
-shape = SubResource("WorldBoundaryShape2D_5pvtu")
+[node name="rocketTimer" type="Timer" parent="playerPlane"]
+autostart = true
 
 [node name="Camera2D" type="Camera2D" parent="."]
+
+[node name="SpawnTimer" type="Timer" parent="."]
+autostart = true
+
+[node name="enemyPath" type="Path2D" parent="."]
+curve = SubResource("Curve2D_lkuiu")
+
+[node name="enemySpawnLocations" type="PathFollow2D" parent="enemyPath"]
+position = Vector2(-576, -320)
+
+[connection signal="timeout" from="playerPlane/bulletTimer" to="." method="_on_bullet_timer_timeout"]
+[connection signal="timeout" from="playerPlane/rocketTimer" to="." method="_on_rocket_timer_timeout"]
+[connection signal="timeout" from="SpawnTimer" to="." method="_on_spawn_timer_timeout"]

@@ -94,11 +94,31 @@ animations = [{
 [node name="CharacterBody2D" type="CharacterBody2D"]
 script = ExtResource("1_3hqj7")
 
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
+position = Vector2(22, -63)
+polygon = PackedVector2Array(-6, -2, -5, 24, 39, 26, 92, 39, 92, 57, -13, 69, -31, 69, -136, 56, -136, 40, -82, 26, -40, 24, -40, -2)
+
 [node name="HealthSprite" type="AnimatedSprite2D" parent="."]
 sprite_frames = SubResource("SpriteFrames_v5swv")
 animation = &"planeSevere"
 autoplay = "planeGood"
 
-[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="Area2D"]
 position = Vector2(22, -63)
-polygon = PackedVector2Array(2, -2, 2, 24, 39, 26, 92, 39, 92, 57, -13, 69, -31, 69, -136, 56, -136, 40, -82, 26, -46, 24, -46, -2)
+polygon = PackedVector2Array(-12, 107, 22, 116, 23, 123, -67, 123, -66, 116, -32, 107, -32, 70, -137, 57, -137, 39, -83, 25, -40, 23, -40, -4, -6, -4, -6, 23, 39, 26, 92, 39, 92, 57, -12, 70)
+
+[node name="gunBarrelLeft" type="Marker2D" parent="."]
+position = Vector2(-32, -54)
+
+[node name="gunBarrelRight" type="Marker2D" parent="."]
+position = Vector2(32, -54)
+
+[node name="rocketLeft" type="Marker2D" parent="."]
+position = Vector2(-27, -64)
+
+[node name="rocketRight" type="Marker2D" parent="."]
+position = Vector2(27, -64)
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

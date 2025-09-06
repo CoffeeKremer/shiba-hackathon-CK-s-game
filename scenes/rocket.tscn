@@ -1,0 +1,29 @@
+[gd_scene load_steps=4 format=3 uid="uid://b2su84saa0h1p"]
+
+[ext_resource type="Texture2D" uid="uid://bm8f4baay08rf" path="res://assets/textures/rocket.png" id="1_3341w"]
+[ext_resource type="Script" uid="uid://b286dbc5oxy2s" path="res://scripts/projectileMove.gd" id="2_dkv7l"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3341w"]
+size = Vector2(10, 18)
+
+[node name="rocket" type="RigidBody2D" groups=["projectiles"]]
+gravity_scale = 0.0
+script = ExtResource("2_dkv7l")
+
+[node name="rocketSprite" type="Sprite2D" parent="." groups=["projectiles"]]
+texture = ExtResource("1_3341w")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_3341w")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_3341w")
+
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="rocketSprite" method="_on_visible_on_screen_notifier_2d_screen_exited"]
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]

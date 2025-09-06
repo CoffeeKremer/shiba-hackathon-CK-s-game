@@ -7,6 +7,8 @@ const JUMP_VELOCITY = -400.0
 @onready var sprite = $HealthSprite
 var health = 100
 
+signal hit
+
 func _physics_process(_delta: float) -> void:
 	
 	if (Input.is_action_pressed("move_up")):
@@ -31,3 +33,14 @@ func _physics_process(_delta: float) -> void:
 		sprite.play("planeSevere", 0.6)
 
 	move_and_slide()
+
+
+func _on_area_2d_body_entered(body) -> void:
+	if body.is_in_group("enemy_planes"):
+		
+		hit.emit()
+		health -= 10
+		body.queue_free()
+
+func getHealth() -> int:
+	return health
